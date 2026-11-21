@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trino Instrumentos</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d2126; --muted: #6b7178; --line: #e3e1dc;
+    --accent: #1f6f5c; --accent-ink: #ffffff; --danger: #b3261e;
+    --ok-bg: #e3f2ea; --ok-ink: #1d5e3f; --new-bg: #fff1d6; --new-ink: #7a4b00;
+    --miss-bg: #ecebe8; --miss-ink: #4a4f55; --bi-bg: #e6eef8; --bi-ink: #24466e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15181b; --card: #1e2226; --ink: #e8e6e3; --muted: #9aa0a6; --line: #30353a;
+      --accent: #4fb39a; --accent-ink: #0d1412; --danger: #ef6b62;
+      --ok-bg: #1d3a2c; --ok-ink: #9fdcb9; --new-bg: #3d3018; --new-ink: #f2c879;
+      --miss-bg: #2a2e33; --miss-ink: #c2c6cb; --bi-bg: #1e2d40; --bi-ink: #a9c6ea;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { font-size: 19px; margin: 0 auto 0 0; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: 3fr 2fr; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  h2 { font-size: 16px; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 10px; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 7px 6px; border-top: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12.5px; color: var(--muted); font-weight: 600; border-top: 0; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  button { font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 7px; padding: 5px 11px; cursor: pointer; white-space: nowrap; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button.danger { color: var(--danger); }
+  button:disabled { opacity: .45; cursor: default; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12.5px; white-space: nowrap; background: var(--miss-bg); color: var(--miss-ink); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok-ink); }
+  .pill.new { background: var(--new-bg); color: var(--new-ink); }
+  .pill.builtin { background: var(--bi-bg); color: var(--bi-ink); }
+  .log { min-height: 1.4em; margin: 0; }
+  .log.err { color: var(--danger); }
+  .log.good { color: var(--ok-ink); }
+  .log.warn { color: var(--new-ink); }
+  progress { width: 100%; height: 8px; }
+  .bar { grid-column: 1 / -1; }
+  .note { grid-column: 1 / -1; background: var(--new-bg); color: var(--new-ink); border-radius: 10px; padding: 10px 14px; }
+  h3 { font-size: 14px; margin: 14px 0 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trino — instrumentos</h1>
+  <span id="conn" class="pill off">Desligado</span>
+  <span id="trinoInfo" class="muted small"></span>
+  <button id="connect" class="primary" data-act="connect" data-need="serial">Ligar ao Trino</button>
+</header>
+<main>
+  <div id="nosupport" class="note" hidden>
+    Este browser não consegue falar com a porta USB. Abre esta página no <b>Chrome</b> ou no <b>Edge</b>
+    num computador (Windows, Mac ou Linux).
+  </div>
+  <div class="bar">
+    <p id="log" class="log muted">Liga o Trino ao computador pelo cabo USB e carrega em “Ligar ao Trino”.</p>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </div>
+  <section>
+    <h2>Catálogo</h2>
+    <div class="muted small" id="catInfo"></div>
+    <div class="row">
+      <button id="updateAll" class="primary" data-act="all" data-need="link">Instalar / atualizar tudo</button>
+      <button data-act="reload">Recarregar catálogo</button>
+    </div>
+    <div class="scroll">
+      <table id="cat">
+        <thead><tr><th>Nome</th><th>Tipo</th><th>Tamanho</th><th>No Trino</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+  <section>
+    <h2>No Trino</h2>
+    <div class="muted small">Os de origem vêm no firmware e não se apagam.</div>
+    <h3>Timbres</h3>
+    <table id="tim"><tbody></tbody></table>
+    <h3>Digitações</h3>
+    <table id="dig"><tbody></tbody></table>
+  </section>
+</main>
+<script src="simulador.js"></script>
+<script src="trino.js"></script>
+</body>
+</html>

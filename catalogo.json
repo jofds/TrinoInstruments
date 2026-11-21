@@ -1,0 +1,127 @@
+{
+ "formato": 1,
+ "firmware_minimo": "0v96",
+ "gerado": "2026-11-21 16:33",
+ "timbres": [
+  {
+   "id": "galega",
+   "nome": "Galega",
+   "descricao": "Gaita Galega (Do)",
+   "ficheiro": "instrumentos/t_galega.bin",
+   "bytes": 5970,
+   "crc": "e37a8d96",
+   "tonica": 72,
+   "ronco": 48
+  },
+  {
+   "id": "asturiana",
+   "nome": "Asturiana",
+   "descricao": "Gaita Asturiana (Do)",
+   "ficheiro": "instrumentos/t_asturiana.bin",
+   "bytes": 6927,
+   "crc": "aab00bbd",
+   "tonica": 72,
+   "ronco": 48
+  },
+  {
+   "id": "escocesa",
+   "nome": "Escocesa (GHB)",
+   "descricao": "Gaita Escocesa (Sib, Lá grave 480 Hz)",
+   "ficheiro": "instrumentos/t_escocesa.bin",
+   "bytes": 4997,
+   "crc": "0baa1393",
+   "tonica": 70,
+   "ronco": 46
+  },
+  {
+   "id": "transmontana",
+   "nome": "Transmontana",
+   "descricao": "Gaita Transmontana (Sib)",
+   "ficheiro": "instrumentos/t_transmontana.bin",
+   "bytes": 4606,
+   "crc": "dfc90311",
+   "tonica": 70,
+   "ronco": 46
+  },
+  {
+   "id": "irlandesa",
+   "nome": "Irlandesa (Uilleann)",
+   "descricao": "Gaita Irlandesa (Uilleann, Ré)",
+   "ficheiro": "instrumentos/t_irlandesa.bin",
+   "bytes": 6904,
+   "crc": "96f973b7",
+   "tonica": 62,
+   "ronco": 38
+  },
+  {
+   "id": "medieval",
+   "nome": "Medieval",
+   "descricao": "Gaita Medieval (Lá)",
+   "ficheiro": "instrumentos/t_medieval.bin",
+   "bytes": 5794,
+   "crc": "08e65827",
+   "tonica": 69,
+   "ronco": 45
+  },
+  {
+   "id": "veuze",
+   "nome": "Veuze",
+   "descricao": "Veuze (Francesa, Lá)",
+   "ficheiro": "instrumentos/t_veuze.bin",
+   "bytes": 4342,
+   "crc": "8c8725a5",
+   "tonica": 69,
+   "ronco": 45
+  }
+ ],
+ "digitacoes": [
+  {
+   "id": "galega",
+   "nome": "Galega",
+   "descricao": "Gaita Galega (Do)",
+   "ficheiro": "instrumentos/d_galega.bin",
+   "bytes": 550,
+   "crc": "3c87490d"
+  },
+  {
+   "id": "transmontana",
+   "nome": "Transmontana",
+   "descricao": "Gaita Transmontana (Sib)",
+   "ficheiro": "instrumentos/d_transmontana.bin",
+   "bytes": 438,
+   "crc": "a7c3790f"
+  },
+  {
+   "id": "asturiana",
+   "nome": "Asturiana",
+   "descricao": "Gaita Asturiana (Do)",
+   "ficheiro": "instrumentos/d_asturiana.bin",
+   "bytes": 966,
+   "crc": "88aed073"
+  },
+  {
+   "id": "escocesa",
+   "nome": "Escocesa (GHB)",
+   "descricao": "Gaita Escocesa (Sib, Lá grave 480 Hz)",
+   "ficheiro": "instrumentos/d_escocesa.bin",
+   "bytes": 294,
+   "crc": "d8afc6f9"
+  },
+  {
+   "id": "irlandesa",
+   "nome": "Irlandesa (Uilleann)",
+   "descricao": "Gaita Irlandesa (Uilleann, Ré)",
+   "ficheiro": "instrumentos/d_irlandesa.bin",
+   "bytes": 502,
+   "crc": "e04e32aa"
+  },
+  {
+   "id": "veuze",
+   "nome": "Veuze",
+   "descricao": "Veuze (Francesa, Lá)",
+   "ficheiro": "instrumentos/d_veuze.bin",
+   "bytes": 406,
+   "crc": "f4649985"
+  }
+ ]
+}
