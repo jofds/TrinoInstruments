@@ -1,7 +1,7 @@
 {
  "formato": 1,
  "firmware_minimo": "0v96",
- "gerado": "2026-11-21 16:33",
+ "gerado": "2026-11-21 23:38",
  "timbres": [
   {
    "id": "galega",
@@ -9,7 +9,7 @@
    "descricao": "Gaita Galega (Do)",
    "ficheiro": "instrumentos/t_galega.bin",
    "bytes": 5970,
-   "crc": "e37a8d96",
+   "crc": "3faba7da",
    "tonica": 72,
    "ronco": 48
   },
@@ -19,7 +19,7 @@
    "descricao": "Gaita Asturiana (Do)",
    "ficheiro": "instrumentos/t_asturiana.bin",
    "bytes": 6927,
-   "crc": "aab00bbd",
+   "crc": "63713920",
    "tonica": 72,
    "ronco": 48
   },
@@ -29,7 +29,7 @@
    "descricao": "Gaita Escocesa (Sib, Lá grave 480 Hz)",
    "ficheiro": "instrumentos/t_escocesa.bin",
    "bytes": 4997,
-   "crc": "0baa1393",
+   "crc": "a5e6932e",
    "tonica": 70,
    "ronco": 46
   },
@@ -39,7 +39,7 @@
    "descricao": "Gaita Transmontana (Sib)",
    "ficheiro": "instrumentos/t_transmontana.bin",
    "bytes": 4606,
-   "crc": "dfc90311",
+   "crc": "956eed63",
    "tonica": 70,
    "ronco": 46
   },
@@ -49,7 +49,7 @@
    "descricao": "Gaita Irlandesa (Uilleann, Ré)",
    "ficheiro": "instrumentos/t_irlandesa.bin",
    "bytes": 6904,
-   "crc": "96f973b7",
+   "crc": "7c866ee8",
    "tonica": 62,
    "ronco": 38
   },
@@ -59,7 +59,7 @@
    "descricao": "Gaita Medieval (Lá)",
    "ficheiro": "instrumentos/t_medieval.bin",
    "bytes": 5794,
-   "crc": "08e65827",
+   "crc": "56d8fc84",
    "tonica": 69,
    "ronco": 45
   },
@@ -69,9 +69,19 @@
    "descricao": "Veuze (Francesa, Lá)",
    "ficheiro": "instrumentos/t_veuze.bin",
    "bytes": 4342,
-   "crc": "8c8725a5",
+   "crc": "fc770cc0",
    "tonica": 69,
    "ronco": 45
+  },
+  {
+   "id": "centre16",
+   "nome": "Centre 16 (Sol)",
+   "descricao": "Cornemuse du Centre 16\" (Sol)",
+   "ficheiro": "instrumentos/t_centre16.bin",
+   "bytes": 6147,
+   "crc": "61d28218",
+   "tonica": 67,
+   "ronco": 43
   }
  ],
  "digitacoes": [
@@ -122,6 +132,14 @@
    "ficheiro": "instrumentos/d_veuze.bin",
    "bytes": 406,
    "crc": "f4649985"
+  },
+  {
+   "id": "centre16",
+   "nome": "Centre 16 (Sol)",
+   "descricao": "Cornemuse du Centre 16\" (Sol)",
+   "ficheiro": "instrumentos/d_centre16.bin",
+   "bytes": 486,
+   "crc": "da77ff53"
   }
  ]
 }

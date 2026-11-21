@@ -12,8 +12,9 @@ Ficheiros
 
 Publicar / atualizar instrumentos para toda a gente
   1. Gaita Model Studio > separador "TrinoX (instalar)": marcar timbre/digitação de cada instrumento,
-     acertar o "Nome no TrinoX" e carregar em "Publicar para a web" (gera catalogo.json e instrumentos/).
-  2. Copiar o conteúdo desta pasta para o servidor (substituir catalogo.json e instrumentos/).
+     acertar o "Nome no TrinoX" e carregar em "Publicar para a web": gera catalogo.json e instrumentos/,
+     mostra o que mudou e, se confirmares, envia para o GitHub (jofds/TrinoInstruments).
+  2. A página https://jofds.github.io/TrinoInstruments/ atualiza-se em 1-2 minutos.
   Quem abrir a página e ligar o Trino vê "Versão nova" no que mudou e pode "Instalar / atualizar tudo".
   O nome no Trino é a chave: o mesmo nome substitui o que lá está (com o mesmo número).
 
