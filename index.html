@@ -52,6 +52,18 @@
   .bar { grid-column: 1 / -1; }
   .note { grid-column: 1 / -1; background: var(--new-bg); color: var(--new-ink); border-radius: 10px; padding: 10px 14px; }
   h3 { font-size: 14px; margin: 14px 0 2px; }
+  .ritmos-sec { grid-column: 1 / -1; }
+  .rtabs { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin: 8px 0 12px; }
+  .rtab { background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0;
+          padding: 7px 16px; color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer; }
+  .rtab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .rtab:hover:not(.active) { color: var(--ink); border-color: transparent; }
+  .rfilter { padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px;
+             background: var(--card); color: var(--ink); font: inherit; width: 220px; }
+  .rfilter:focus { outline: none; border-color: var(--accent); }
+  .rsel { padding: 5px 10px; border: 1px solid var(--line); border-radius: 7px;
+          background: var(--card); color: var(--ink); font: inherit; }
+  #ritmos-status { color: var(--muted); font-size: 12.5px; }
 </style>
 </head>
 <body>
@@ -92,8 +104,139 @@
     <h3>Digitações</h3>
     <table id="dig"><tbody></tbody></table>
   </section>
+
+  <!-- ── Ritmos TrinoRitmos ──────────────────────────────────────────────── -->
+  <section class="ritmos-sec">
+    <h2>Ritmos — TrinoRitmos</h2>
+    <div class="muted small">Ritmos da comunidade para descarregar como JSON e usar no TrinoRitmos ou no Trino.</div>
+    <div class="rtabs">
+      <button class="rtab active" id="rtab-pub">Públicos</button>
+      <button class="rtab" id="rtab-usr">Por utilizador</button>
+    </div>
+    <div class="row" style="margin-top:0">
+      <button id="r-reload">Recarregar</button>
+      <input class="rfilter" id="r-filter" type="search" placeholder="Filtrar…">
+      <select class="rsel" id="r-user-sel" style="display:none"></select>
+      <span id="ritmos-status"></span>
+    </div>
+    <div class="scroll">
+      <table id="ritmos-tbl">
+        <thead><tr><th>Nome</th><th>Compasso</th><th>Compassos</th><th>Tempo</th><th>Dono</th><th></th></tr></thead>
+        <tbody id="ritmos-body"><tr><td colspan="6" class="muted">A carregar…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 <script src="simulador.js"></script>
 <script src="trino.js"></script>
+<script>
+// ── Ritmos TrinoRitmos ───────────────────────────────────────────────────────
+// Mudar para o URL real do servidor TrinoRitmos em produção:
+const TRINO_RITMOS = 'https://trino.pt';
+
+const rState = { tab: 'public', list: [], filter: '', userList: [], selUser: '' };
+const esc2 = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function rFetch(params) {
+  const url = new URL(TRINO_RITMOS + '/api/catalogue.php');
+  for (const [k, v] of Object.entries(params)) url.searchParams.set(k, v);
+  const r = await fetch(url);
+  if (!r.ok) { const t = await r.text().catch(()=>r.statusText); throw new Error(t); }
+  return r.json();
+}
+
+async function rDownload(section, owner, slug, name) {
+  try {
+    const params = { section, slug };
+    if (owner) params.owner = owner;
+    const data = await rFetch(params);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(blob), download: (name || slug) + '.json'
+    });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } catch(e) { alert('Erro: ' + e.message); }
+}
+
+function rRender() {
+  const tbody = document.getElementById('ritmos-body');
+  const q = rState.filter.toLowerCase();
+  const rows = rState.list.filter(r =>
+    !q || r.name.toLowerCase().includes(q) || (r.owner||'').toLowerCase().includes(q)
+  );
+  document.getElementById('ritmos-status').textContent =
+    rows.length === rState.list.length ? `${rows.length} ritmo(s)` : `${rows.length} / ${rState.list.length}`;
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="muted">Sem ritmos.</td></tr>`;
+    return;
+  }
+  const isPublic = rState.tab === 'public';
+  tbody.innerHTML = rows.map(r => `<tr>
+    <td><b>${esc2(r.name)}</b></td>
+    <td>${esc2(r.meter)}</td>
+    <td class="num">${r.bars}c</td>
+    <td class="num">${r.tempo} bpm</td>
+    <td class="muted small">${isPublic ? '' : esc2(r.owner||'')}</td>
+    <td><button onclick="rDownload('${isPublic?'public':'user'}','${esc2(r.owner||'')}','${esc2(r.slug)}','${esc2(r.name)}')">⬇ Descarregar</button></td>
+  </tr>`).join('');
+}
+
+async function rLoad() {
+  document.getElementById('ritmos-body').innerHTML = `<tr><td colspan="6" class="muted">A carregar…</td></tr>`;
+  document.getElementById('ritmos-status').textContent = '';
+  try {
+    if (rState.tab === 'public') {
+      rState.list = await rFetch({ section: 'public' });
+    } else {
+      const u = rState.selUser;
+      rState.list = u ? await rFetch({ section: 'user', owner: u }) : [];
+    }
+    rRender();
+  } catch(e) {
+    document.getElementById('ritmos-body').innerHTML =
+      `<tr><td colspan="6" style="color:var(--danger)">Erro: ${esc2(e.message)}</td></tr>`;
+    document.getElementById('ritmos-status').textContent = '';
+  }
+}
+
+async function rLoadUsers() {
+  try {
+    rState.userList = await rFetch({ section: 'users' });
+    const sel = document.getElementById('r-user-sel');
+    sel.innerHTML = '<option value="">— escolher utilizador —</option>' +
+      rState.userList.map(u => `<option value="${esc2(u.username)}">${esc2(u.username)} (${u.count})</option>`).join('');
+  } catch(e) { /* silencioso */ }
+}
+
+document.getElementById('rtab-pub').addEventListener('click', () => {
+  rState.tab = 'public'; rState.list = [];
+  document.getElementById('rtab-pub').classList.add('active');
+  document.getElementById('rtab-usr').classList.remove('active');
+  document.getElementById('r-user-sel').style.display = 'none';
+  rLoad();
+});
+document.getElementById('rtab-usr').addEventListener('click', () => {
+  rState.tab = 'user'; rState.list = [];
+  document.getElementById('rtab-usr').classList.add('active');
+  document.getElementById('rtab-pub').classList.remove('active');
+  document.getElementById('r-user-sel').style.display = '';
+  if (!rState.userList.length) rLoadUsers();
+  rLoad();
+});
+document.getElementById('r-reload').addEventListener('click', () => {
+  if (rState.tab === 'user') rLoadUsers();
+  rLoad();
+});
+document.getElementById('r-filter').addEventListener('input', e => {
+  rState.filter = e.target.value; rRender();
+});
+document.getElementById('r-user-sel').addEventListener('change', e => {
+  rState.selUser = e.target.value; rLoad();
+});
+
+// Carregar ritmos públicos ao iniciar
+rLoad();
+</script>
 </body>
 </html>
